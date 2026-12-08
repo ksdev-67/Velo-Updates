@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "generated": "2026-12-08T12:27:44Z",
+ "apps": {
+  "velomsg": {
+   "name": "Velo Messenger",
+   "versions": [
+    {
+     "version": "4.0.0",
+     "base": null,
+     "fileCount": 31,
+     "changedCount": 31,
+     "totalBytes": 3679951,
+     "readme": true,
+     "built": "2026-12-08T12:27:44Z"
+    }
+   ],
+   "latest": "4.0.0"
+  },
+  "velobs": {
+   "name": "Velo Business",
+   "versions": [
+    {
+     "version": "4.0.0",
+     "base": null,
+     "fileCount": 32,
+     "changedCount": 32,
+     "totalBytes": 2812002,
+     "readme": true,
+     "built": "2026-12-08T12:27:44Z"
+    }
+   ],
+   "latest": "4.0.0"
+  }
+ }
+}

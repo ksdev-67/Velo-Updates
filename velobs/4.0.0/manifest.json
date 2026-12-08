@@ -1,0 +1,240 @@
+{
+ "schema": 1,
+ "app": "velobs",
+ "name": "Velo Business",
+ "version": "4.0.0",
+ "base": null,
+ "readme": true,
+ "fileCount": 32,
+ "changedCount": 32,
+ "totalBytes": 2812002,
+ "changed": [
+  "OneSignalSDKWorker.js",
+  "app-icons/icon-1.png",
+  "app-icons/icon-2.png",
+  "app-icons/icon-3.png",
+  "app-icons/icon-4.png",
+  "app.js",
+  "icon.png",
+  "icons/business.png",
+  "icons/calls.png",
+  "icons/chats.png",
+  "icons/settings.png",
+  "icons/status.png",
+  "index.html",
+  "ks.png",
+  "native-bridge.js",
+  "sounds/velo_call_connect.wav",
+  "sounds/velo_call_end.wav",
+  "sounds/velo_receive.wav",
+  "sounds/velo_ringback.wav",
+  "sounds/velo_ringtone.wav",
+  "sounds/velo_send.wav",
+  "style.css",
+  "velo-appicon.js",
+  "velo-call-ui.css",
+  "velo-morph.js",
+  "velo-native.css",
+  "velo-popups.js",
+  "velo-sounds.js",
+  "velo-ui4.css",
+  "velo-updater.js",
+  "vendor/firebase-10.13.2.js",
+  "vendor/jszip-3.10.1.min.js"
+ ],
+ "files": [
+  {
+   "path": "OneSignalSDKWorker.js",
+   "size": 76,
+   "sha256": "2f213985d10e5c5117acfde4f0cab00ad2c13035577ef38c7f0d86d2dd722fbc",
+   "from": "4.0.0"
+  },
+  {
+   "path": "app-icons/icon-1.png",
+   "size": 82446,
+   "sha256": "4d8e8726db71d4262b84290015082bde7f947c04f3d4fe9edb5a2a7682c5596b",
+   "from": "4.0.0"
+  },
+  {
+   "path": "app-icons/icon-2.png",
+   "size": 80909,
+   "sha256": "3439e522cf182b127b5604d3c858f2f7ddc92b70a7bcc316beccd4d5d517a514",
+   "from": "4.0.0"
+  },
+  {
+   "path": "app-icons/icon-3.png",
+   "size": 78847,
+   "sha256": "964d77064908665182dc53754d0a2bb753f53fbbb5cd9a617b9e0ae060c627e4",
+   "from": "4.0.0"
+  },
+  {
+   "path": "app-icons/icon-4.png",
+   "size": 70395,
+   "sha256": "0d3a0bea259dcb183bd7ef4625dc0c3dbde37298d2717eef73d033b945d302bd",
+   "from": "4.0.0"
+  },
+  {
+   "path": "app.js",
+   "size": 418273,
+   "sha256": "597c198a32bf6ccfec2a952c7af40ed0f0e65bbe91274558bfc74f6f91232fa6",
+   "from": "4.0.0"
+  },
+  {
+   "path": "icon.png",
+   "size": 280447,
+   "sha256": "81a7c01584d2eb635d36ec6ec33ceb670095c60cc89df324b9675173b4a99c9e",
+   "from": "4.0.0"
+  },
+  {
+   "path": "icons/business.png",
+   "size": 9048,
+   "sha256": "0b417ff1bea249d27629f663e76d5f652fbe11522e98d8eeb4688bcb091927dc",
+   "from": "4.0.0"
+  },
+  {
+   "path": "icons/calls.png",
+   "size": 9480,
+   "sha256": "23c5ca0291263bae5c26035a363171b6eab980afb48487677471bdb806f3e3de",
+   "from": "4.0.0"
+  },
+  {
+   "path": "icons/chats.png",
+   "size": 6815,
+   "sha256": "e6c120a2aa042fef8a9b7ef34f973287b419609d965f23e5e237e57eadf28734",
+   "from": "4.0.0"
+  },
+  {
+   "path": "icons/settings.png",
+   "size": 15480,
+   "sha256": "80986f9e8176b9fb2de37f12f46c0335b5ef3df2c03ff7f7d7090d2456749a14",
+   "from": "4.0.0"
+  },
+  {
+   "path": "icons/status.png",
+   "size": 16194,
+   "sha256": "72227cefd3480b84a3e6a1a6d7aa8b61f9fd2aab72d02bef8204913e9144feb6",
+   "from": "4.0.0"
+  },
+  {
+   "path": "index.html",
+   "size": 140982,
+   "sha256": "2e80422a7396294f3e6db0fc2d84f54f5d366d065fa0e2316cde6a955f26772b",
+   "from": "4.0.0"
+  },
+  {
+   "path": "ks.png",
+   "size": 20831,
+   "sha256": "69ccfa297fb8276e79c755059e09496f3891620e29fc0846e7ceea0f8f11636e",
+   "from": "4.0.0"
+  },
+  {
+   "path": "native-bridge.js",
+   "size": 33331,
+   "sha256": "0ca70d5be288c8eb2f78b7194a99593f8339bc02d1a1edc3836f532bdde667cf",
+   "from": "4.0.0"
+  },
+  {
+   "path": "sounds/velo_call_connect.wav",
+   "size": 61782,
+   "sha256": "8208853fbadc5e291e5f29e9d17c6036c78e88fa45fc90a6d8960df3b679c7fa",
+   "from": "4.0.0"
+  },
+  {
+   "path": "sounds/velo_call_end.wav",
+   "size": 70604,
+   "sha256": "a877732b3827aebb037dde186ffdcc5660b3180c151ad05a314221c2f75400f0",
+   "from": "4.0.0"
+  },
+  {
+   "path": "sounds/velo_receive.wav",
+   "size": 83834,
+   "sha256": "6052f88f7b8a578c5ec07b1d44db35a0576f8ba2deeda52d47c8c0c44a661dd6",
+   "from": "4.0.0"
+  },
+  {
+   "path": "sounds/velo_ringback.wav",
+   "size": 264644,
+   "sha256": "13d5f3104d49a92dec5d0a08e990e32e88336fd132590280b6d4f14e2e97237b",
+   "from": "4.0.0"
+  },
+  {
+   "path": "sounds/velo_ringtone.wav",
+   "size": 282284,
+   "sha256": "4837ad746b8a0d314bfc5cce6b3f1d1dd3b1859c7491ef66adf2ff9c7744ebae",
+   "from": "4.0.0"
+  },
+  {
+   "path": "sounds/velo_send.wav",
+   "size": 30032,
+   "sha256": "908bc855e56c39ec4af459b7fe66457f62418e3f869b91ec6ea0530ff388d407",
+   "from": "4.0.0"
+  },
+  {
+   "path": "style.css",
+   "size": 153240,
+   "sha256": "fe20e3e9143c0bf57a4a26724716d088516e34a94c2673b482a633146e88083d",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-appicon.js",
+   "size": 9076,
+   "sha256": "ef60f88ed6c94ee929beee93856c3009681cd316204bfdc87698a8dfd325a0cf",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-call-ui.css",
+   "size": 10332,
+   "sha256": "e86547ce711807de2bec712da6195a9eeac659a28f41c059561bd194c605ccfb",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-morph.js",
+   "size": 4117,
+   "sha256": "a7ebaaddb36c756bceab612109e0ea63edb8d9ac574bf7b366846c87c38c9f94",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-native.css",
+   "size": 16434,
+   "sha256": "6c04a78206352379a597aef957a5853326f55e1c88c432726d61420fcbf54431",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-popups.js",
+   "size": 6298,
+   "sha256": "708318a518c11832af17b3bffe9e44a63e4e39af7d1d1c74b493bb5dd3f90bc9",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-sounds.js",
+   "size": 6083,
+   "sha256": "4362083db748bace287fa791c5dbf646407c44b163624f264dcc7078a61e9d63",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-ui4.css",
+   "size": 4990,
+   "sha256": "c8a3a6ec58cb3ad027cbdec67bebc04c3f9e078311a2358fae07d7eec941e8e6",
+   "from": "4.0.0"
+  },
+  {
+   "path": "velo-updater.js",
+   "size": 15843,
+   "sha256": "cebdc288ac1a71f279f4a4b203edb859f33184e3bd213a014c663f2f113691e4",
+   "from": "4.0.0"
+  },
+  {
+   "path": "vendor/firebase-10.13.2.js",
+   "size": 431225,
+   "sha256": "eef70e8956af56b531e47090c7a12e9c22b0c96e4610a8b2e20aebbf5ff22479",
+   "from": "4.0.0"
+  },
+  {
+   "path": "vendor/jszip-3.10.1.min.js",
+   "size": 97630,
+   "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+   "from": "4.0.0"
+  }
+ ],
+ "built": "2026-12-08T12:27:44Z"
+}

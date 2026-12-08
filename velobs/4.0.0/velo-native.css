@@ -1,0 +1,173 @@
+/* =============================================================================
+   VELO ANDROID APP - phone-only layout.   (shared/velo-native.css, copied into www/ by prepare-web.mjs)
+
+   The website draws a desktop frame (a phone-sized card in the middle of a wide page) and sizes
+   the page with a JavaScript-measured --vh unit.  Inside the app there is ONLY the phone screen,
+   so the page is pinned to the WebView edges and nothing is measured.
+
+   It also switches off the effects that made some phones leave blank patches, a half-painted
+   pop-up, or a grey blurred sheet on top of the app: backdrop-filter / blur(), big floating
+   background shapes, full-screen slide animations, and hidden-but-still-composited pop-ups.
+   ========================================================================== */
+
+/* 1. The page is exactly the phone screen ----------------------------------------------------- */
+html { width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+       overflow: hidden !important; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+       width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+       overflow: hidden !important; overscroll-behavior: none; }
+.viewport { position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+            display: block !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
+.app-shell { position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+             display: flex !important; flex-direction: column !important;
+             width: auto !important; height: auto !important; max-width: none !important; max-height: none !important;
+             margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: hidden !important; }
+.screens { flex: 1 1 auto !important; min-height: 0 !important; position: relative !important; }
+.screen { top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; scroll-padding-bottom: 24px; }
+
+/* 2. No blur effects, no floating background shapes -------------------------------------------- */
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.bg-decor, .dot-field, .fp-bg { display: none !important; }
+.fp-bg i { filter: none !important; animation: none !important; }
+.chat-wall[data-wall="aurora"] i { filter: none !important; animation: none !important; border-radius: 0 !important; }
+.chat-wall[data-wall="aurora"] i:nth-child(1) { background: radial-gradient(closest-side, rgba(47,107,255,.85), rgba(47,107,255,0)) !important; }
+.chat-wall[data-wall="aurora"] i:nth-child(2) { background: radial-gradient(closest-side, rgba(0,182,255,.8), rgba(0,182,255,0)) !important; }
+.chat-wall[data-wall="aurora"] i:nth-child(3) { background: radial-gradient(closest-side, rgba(122,77,255,.8), rgba(122,77,255,0)) !important; }
+
+/* 3. Pop-ups and sheets exist only while they are open ------------------------------------------ */
+.modal-wrap:not(.show), .overlay:not(.show) { display: none !important; }
+.modal-wrap.show .modal-card { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+/* 4. No full-screen slide / fade animations (a stuck animation leaves a screen invisible) --------- */
+.screen, .screen.active, .screen.nav-forward, .screen.nav-back { animation: none !important; }
+
+/* 5. The native Google account sheet does the choosing; the website's own "Continue with Google"
+      waiting card would only sit underneath it, so it never shows inside the app. ------------------ */
+#googleWaitModal { display: none !important; }
+
+/* 6. Home header: no camera icon; "Velo Business" stays on ONE line ------------------------------- */
+#openCameraTip { display: none !important; }
+#screen-main .hero-title > div:first-child { min-width: 0 !important; flex: 1 1 auto !important; }
+#screen-main .hero-title h1 { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; min-width: 0; }
+
+/* 7. Velo Business: the "Business" tab uses the store icon (web/icons/business.png) ---------------- */
+.nav-btn .nico.nico-biz { --m: url(icons/business.png) !important; }
+
+/* 8. Warm start (the phone has been signed in before): no splash, no "Loading your chats".
+      native-bridge.js adds html.velo-warm / html.velo-light before the first paint; the splash
+      becomes a plain screen in the app colour that disappears the moment the chats are ready.
+      The very first launch still shows the normal "Loading Your Chats" splash. ------------------- */
+html.velo-warm #splash { background: #050914 !important; }
+html.velo-warm.velo-light #splash { background: #f3f5fb !important; }
+html.velo-warm #splash > * { display: none !important; }
+html.velo-warm #splash.out { transition: none !important; opacity: 0 !important; transform: none !important; visibility: hidden !important; }
+html.velo-warm .skeleton-row { display: none !important; }
+
+/* 9. Professional-app feel: nothing is selected or highlighted when you press and hold, no copy / share
+      call-out, no grey tap flash, no dragging of pictures or links.  Typing fields still behave normally. ---- */
+html, body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="true"] * { -webkit-user-select: text; user-select: text; }
+img, svg, a, video { -webkit-user-drag: none; user-drag: none; }
+::selection { background: transparent; }
+input::selection, textarea::selection, [contenteditable="true"]::selection { background: rgba(47,123,255,.35); }
+
+/* 10. App icon picker (hold the Velo logo / name; Settings > App Icon) and the logo it changes ----------------- */
+.vi-press { transform: scale(.94); opacity: .85; transition: transform .35s ease, opacity .35s ease; }
+html[data-app-icon] img[data-vi] { transform: none !important; object-fit: contain !important; }
+.vi-card { position: relative; width: min(100%, 360px); }
+.vi-card h3 { padding-right: 36px; margin: 0 0 4px; }
+.vi-x {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  border: 1px solid var(--line, #1c3268); background: var(--bg-3, #0d1a3d); color: var(--text-2, #9aa6cf);
+}
+.vi-x:active { transform: scale(.9); }
+.vi-sub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.45; color: var(--text-2, #9aa6cf); }
+.vi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.vi-tile { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vi-img { position: relative; width: 88px; height: 88px; border-radius: 22px; padding: 3px; box-sizing: border-box; border: 2px solid transparent; transition: border-color .2s, box-shadow .2s, transform .15s; }
+.vi-img img { width: 100%; height: 100%; display: block; border-radius: 18px; object-fit: contain; pointer-events: none; }
+.vi-tile:active .vi-img { transform: scale(.94); }
+.vi-tile.on .vi-img { border-color: var(--accent-1, #5b9bff); box-shadow: 0 0 0 1px var(--accent-1, #5b9bff), 0 6px 20px -4px var(--accent-1, #5b9bff); }
+.vi-tick {
+  position: absolute; right: -7px; top: -7px; width: 24px; height: 24px; border-radius: 50%; color: #fff;
+  display: none; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--accent-1, #5b9bff), var(--accent-2, #2f5fe0)); border: 2px solid var(--bg-2, #0a1430);
+}
+.vi-tile.on .vi-tick { display: flex; }
+.vi-name { font-size: 12.5px; font-weight: 700; color: var(--text-1, inherit); }
+.vi-status { min-height: 18px; margin-top: 14px; font-size: 12.5px; line-height: 1.4; text-align: center; color: var(--text-2, #9aa6cf); }
+.vi-status.good { color: #34d399; font-weight: 600; }
+.vi-status.bad { color: var(--danger, #ff5c70); font-weight: 600; }
+.vi-hint { margin: 8px 0 0; font-size: 11.5px; text-align: center; color: var(--text-3, #57628a); }
+
+/* 11. App updates (Settings > App Updates): the same look as the Velo Updates site ------------------------------ */
+.modal-wrap.vu-full { padding: 0; align-items: stretch; justify-content: stretch; background: #070d24 !important; backdrop-filter: none; -webkit-backdrop-filter: none; z-index: 60; }
+.vu-full .vu-card { position: relative; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); background: #070d24 !important; color: #eef1ff; }
+.vu-card .vu-x { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 14px; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid #26306b; background: #0e1639; color: #b7c0ff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.vu-card .vu-x:active { transform: scale(.92); }
+.vu-card .vu-title { margin: 8px 48px 2px 2px; padding: 0; font-size: 24px; font-weight: 800; letter-spacing: -.2px; color: #fff !important; text-align: left; }
+.vu-card .vu-sub { margin: 0 2px 16px; font-size: 13.5px; color: #8a92e6; }
+.vu-status { display: flex; align-items: center; gap: 12px; padding: 16px 16px; margin-bottom: 14px; background: #0e1639; border: 1px solid #26306b; border-radius: 20px; font-size: 17px; font-weight: 700; color: #fff; }
+.vu-status small { margin-left: auto; font-size: 13.5px; font-weight: 500; color: #8a92e6; text-align: right; }
+.vu-status .ic { width: 26px; height: 26px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.vu-status .ic.spin { border: 3px solid #26306b; border-top-color: #22c55e; animation: vuSpin .8s linear infinite; }
+.vu-status .ic.ok { background: #22c55e; }
+.vu-status .ic.no { background: #ef4444; color: #fff; font-size: 15px; font-weight: 800; }
+.vu-status.bad { border-color: #7f2a3a; }
+@keyframes vuSpin { to { transform: rotate(360deg); } }
+.vu-app { padding: 18px 16px 16px; margin-bottom: 14px; background: #0e1639; border: 1px solid #26306b; border-radius: 20px; }
+.vu-app h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 20px; font-weight: 800; color: #fff; }
+.vu-badge { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #052e16; background: #22e05a; }
+.vu-meta { margin-bottom: 2px; font-size: 13.5px; color: #8a92e6; }
+.vu-tl { display: flex; overflow-x: auto; padding: 50px 0 10px; margin: 0 -4px; scrollbar-width: none; }
+.vu-tl::-webkit-scrollbar { display: none; }
+.vu-pt { position: relative; flex: 1 0 62px; padding: 0; border: 0; background: none; text-align: center; font: inherit; color: #8a92e6; cursor: pointer; }
+.vu-pt::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: #3f66f0; opacity: .8; }
+.vu-pt:first-child::before { left: 50%; }
+.vu-pt:last-child::before { right: 50%; }
+.vu-pt:only-child::before { display: none; }
+.vu-dot { position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin: 0 auto 10px; border-radius: 50%; background: #a3aef8; transition: transform .15s; }
+.vu-pt .l { display: block; font-size: 13.5px; font-weight: 500; color: #8a92e6; }
+.vu-pt.sel .vu-dot { box-shadow: 0 0 0 4px rgba(163,174,248,.28); }
+.vu-pt.sel .l { color: #fff; font-weight: 700; }
+.vu-pt.latest .vu-dot { width: 18px; height: 18px; margin-top: -1px; background: #0a84ff; box-shadow: 0 0 0 4px rgba(10,132,255,.22), 0 0 16px rgba(10,132,255,.85); }
+.vu-pt.latest .l { color: #fff; font-weight: 800; }
+.vu-pt.me .vu-dot i { position: absolute; right: -6px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid #0e1639; }
+.vu-tip { position: absolute; right: 0; top: -48px; padding: 5px 13px; border-radius: 999px; white-space: nowrap; font-size: 13.5px; font-weight: 700; color: #d9e8ff; background: #0a2a66; border: 1.5px solid #1e6df0; }
+.vu-tail { position: absolute; left: 50%; top: -25px; width: 9px; height: 9px; margin-left: -5px; transform: rotate(45deg); background: #0a2a66; border-right: 1.5px solid #1e6df0; border-bottom: 1.5px solid #1e6df0; }
+.vu-det { margin-top: 8px; padding-top: 14px; border-top: 1px solid #26306b; }
+.vu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 8px; font-size: 14.5px; color: #8a92e6; }
+.vu-row b { color: #fff; font-weight: 700; }
+.vu-pill { padding: 2px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.vu-pill.live { color: #34d399; background: rgba(34,197,94,.15); }
+.vu-pill.me { color: #7ab8ff; background: rgba(10,132,255,.17); }
+.vu-pill.wait { color: #fbbf24; background: rgba(245,158,11,.17); }
+.vu-card .vu-md h4 { margin: 12px 0 4px; font-size: 18px; font-weight: 800; color: #fff; }
+.vu-md p { margin: 4px 0; font-size: 15px; line-height: 1.5; color: #eef1ff; }
+.vu-md ul { margin: 4px 0 4px 20px; padding: 0; font-size: 15px; line-height: 1.5; }
+.vu-md code { padding: 1px 6px; border-radius: 7px; font-size: 13px; background: #1a2350; }
+.vu-dim { font-size: 13.5px; color: #8a92e6 !important; }
+.vu-files { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; font-weight: 700; color: #fff; }
+.vu-files code { padding: 5px 11px; border-radius: 10px; font: 500 13px ui-monospace, Menlo, Consolas, monospace; color: #dfe5ff; background: #1a2350; }
+.vu-note { min-height: 4px; margin: 2px 4px 10px; font-size: 13.5px; line-height: 1.55; text-align: center; color: #8a92e6; }
+.vu-note b { color: #fff; }
+.vu-re { display: block; margin: 4px auto 14px; padding: 10px 28px; border-radius: 999px; border: 1.5px solid #34428f; background: none; font-size: 15px; font-weight: 600; color: #7b9bff; cursor: pointer; }
+.vu-re:disabled { opacity: .5; }
+.vu-foot { margin: 0 6px; font-size: 12.5px; line-height: 1.55; text-align: center; color: #8a92e6; }
+
+/* 12. "Share to Velo" chat picker ------------------------------------------------------------------------------------------------ */
+.vsh-wrap { align-items: flex-end !important; justify-content: center !important; z-index: 70; }
+.vsh-card { position: relative; width: 100%; max-width: 520px; max-height: 82%; display: flex; flex-direction: column; margin: 0; padding: 18px 16px max(16px, env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; overflow: hidden; }
+.vsh-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 0; background: rgba(127,127,127,.18); color: inherit; display: flex; align-items: center; justify-content: center; }
+.vsh-title { font-size: 19px; font-weight: 800; margin-right: 44px; }
+.vsh-what { margin: 2px 0 10px; font-size: 13.5px; opacity: .65; }
+.vsh-search { width: 100%; margin-bottom: 8px; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(127,127,127,.28); background: transparent; color: inherit; font-size: 15px; }
+.vsh-list { overflow-y: auto; -webkit-overflow-scrolling: touch; margin: 0 -6px; }
+.vsh-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: 12px; }
+.vsh-row:active { background: rgba(127,127,127,.16); }
+.vsh-av { width: 40px; height: 40px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: rgba(10,132,255,.18); color: #3b8dff; }
+.vsh-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15.5px; font-weight: 600; }
+.vsh-sub { font-size: 12.5px; opacity: .55; }
+.vsh-empty { padding: 22px 8px; text-align: center; opacity: .6; font-size: 14px; }

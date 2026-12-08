@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Velo Updates</title>
+<style>
+  :root { --bg:#070d24; --card:#0e1639; --line:#26306b; --text:#eef1ff; --dim:#8a92e6; --green:#22e05a; --blue:#0a84ff; --amber:#fbbf24; --red:#ef4444; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif; padding:max(18px,env(safe-area-inset-top)) 16px 40px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 8px 0 2px 2px; font-weight:800; letter-spacing:-.2px; }
+  .sub { color: var(--dim); font-size: 13.5px; margin: 0 2px 16px; }
+  .status { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px; margin-bottom:14px; font-size:17px; font-weight:700; }
+  .status small { margin-left:auto; color:var(--dim); font-size:13.5px; font-weight:500; text-align:right; }
+  .ic { width:26px; height:26px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .ic.spin { border:3px solid var(--line); border-top-color:#22c55e; animation:sp .8s linear infinite; }
+  .ic.ok { background:#22c55e; } .ic.no { background:var(--red); color:#fff; font-size:15px; font-weight:800; }
+  .status.bad { border-color:#7f2a3a; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .app { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px 16px 16px; margin-bottom:14px; }
+  .app h2 { font-size:20px; margin:0 0 4px; font-weight:800; display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .badge { font-size:13px; font-weight:700; color:#052e16; background:var(--green); border-radius:999px; padding:3px 12px; }
+  .meta { color:var(--dim); font-size:13.5px; margin-bottom:2px; }
+  .empty { color:var(--dim); padding:10px 2px; font-size:14.5px; }
+  .tl { display:flex; overflow-x:auto; padding:50px 0 10px; margin:0 -4px; scrollbar-width:none; }
+  .tl::-webkit-scrollbar { display:none; }
+  .pt { position:relative; flex:1 0 62px; padding:0; border:0; background:none; text-align:center; font:inherit; color:var(--dim); cursor:pointer; }
+  .pt::before { content:''; position:absolute; top:8px; left:0; right:0; height:2px; background:#3f66f0; opacity:.8; }
+  .pt:first-child::before { left:50%; } .pt:last-child::before { right:50%; } .pt:only-child::before { display:none; }
+  .dot { position:relative; z-index:1; display:block; width:16px; height:16px; margin:0 auto 10px; border-radius:50%; background:#a3aef8; }
+  .pt .l { display:block; font-size:13.5px; font-weight:500; color:var(--dim); }
+  .pt.sel .dot { box-shadow:0 0 0 4px rgba(163,174,248,.28); } .pt.sel .l { color:#fff; font-weight:700; }
+  .pt.latest .dot { width:18px; height:18px; margin-top:-1px; background:var(--blue); box-shadow:0 0 0 4px rgba(10,132,255,.22), 0 0 16px rgba(10,132,255,.85); }
+  .pt.latest .l { color:#fff; font-weight:800; }
+  .pt.pending .dot { background:var(--amber); } .pt.pending .l { color:var(--amber); }
+  .pt.gap .dot { background:var(--red); } .pt.gap .dot::after { content:'!'; position:absolute; inset:0; font-size:11px; line-height:16px; font-weight:800; color:#fff; }
+  .tip { position:absolute; right:0; top:-48px; padding:5px 13px; border-radius:999px; white-space:nowrap; font-size:13.5px; font-weight:700; color:#d9e8ff; background:#0a2a66; border:1.5px solid #1e6df0; }
+  .tail { position:absolute; left:50%; top:-25px; width:9px; height:9px; margin-left:-5px; transform:rotate(45deg); background:#0a2a66; border-right:1.5px solid #1e6df0; border-bottom:1.5px solid #1e6df0; z-index:2; }
+  .detail { margin-top:8px; border-top:1px solid var(--line); padding-top:14px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; font-size:14.5px; color:var(--dim); margin-bottom:8px; }
+  .row b { color:#fff; font-weight:700; }
+  .pill { font-size:13px; font-weight:700; border-radius:999px; padding:2px 11px; }
+  .pill.live { background:rgba(34,197,94,.15); color:#34d399; } .pill.wait { background:rgba(245,158,11,.17); color:var(--amber); } .pill.warn { background:rgba(239,68,68,.17); color:#f87171; }
+  .md h4 { margin:12px 0 4px; font-size:18px; font-weight:800; color:#fff; } .md p { margin:4px 0; font-size:15px; } .md ul { margin:4px 0 4px 20px; padding:0; font-size:15px; }
+  .md code { background:#1a2350; border-radius:7px; padding:1px 6px; font-size:13px; }
+  .dim { color:var(--dim); font-size:13.5px; }
+  .files { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-size:15px; font-weight:700; }
+  .files code { padding:5px 11px; border-radius:10px; font:500 13px ui-monospace,Menlo,Consolas,monospace; color:#dfe5ff; background:#1a2350; }
+  .center { text-align:center; }
+  button.re { display:inline-block; margin:6px 0 12px; padding:10px 28px; border-radius:999px; border:1.5px solid #34428f; background:none; color:#7b9bff; font-size:15px; font-weight:600; cursor:pointer; }
+  footer { color:var(--dim); font-size:12.5px; line-height:1.55; margin:0 6px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Velo Updates</h1>
+  <div class="sub">Developer view &middot; check that an update is published</div>
+  <div class="status" id="status"></div>
+  <div id="apps"></div>
+  <div class="center"><button class="re" id="reload" hidden>Refresh</button></div>
+  <footer>The phone apps ask this site for the next version (for example 4.0.1) every 12 hours, download it quietly on Wi-Fi, and start using it after the app has not been used for 2 minutes.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var REPO = 'ksdev-67/Velo-Updates';
+  var APPS = [{ key: 'velomsg', name: 'Velo Messenger' }, { key: 'velobs', name: 'Velo Business' }];
+  var $ = function (id) { return document.getElementById(id); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var pv = function (v) { var m = /^(\d+)\.(\d+)\.(\d+)$/.exec(v); return m ? [+m[1], +m[2], +m[3]] : null; };
+  var cmp = function (a, b) { var x = pv(a), y = pv(b); for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  var nextOf = function (v) { var p = pv(v); return [p[0] + '.' + p[1] + '.' + (p[2] + 1), p[0] + '.' + (p[1] + 1) + '.0']; };
+  var CHECK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#04210f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  function say(text, cls, right) {
+    var icon = cls === 'done' ? '<span class="ic ok">' + CHECK + '</span>' : cls === 'bad' ? '<span class="ic no">!</span>' : '<span class="ic spin"></span>';
+    $('status').className = 'status' + (cls ? ' ' + cls : '');
+    $('status').innerHTML = icon + '<span id="stText">' + esc(text) + '</span>' + (right ? '<small>' + esc(right) + '</small>' : '');
+  }
+  function md(t) {
+    var out = [], inList = false;
+    String(t).replace(/\r/g, '').split('\n').filter(function (ln) { return !/^\s*(\*\*)?changed files\b/i.test(ln); }).forEach(function (ln) {
+      var s = esc(ln).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+      var h = /^(#{1,3})\s+(.*)$/.exec(s), li = /^\s*[-*]\s+(.*)$/.exec(s);
+      if (li) { if (!inList) { out.push('<ul>'); inList = true; } out.push('<li>' + li[1] + '</li>'); return; }
+      if (inList) { out.push('</ul>'); inList = false; }
+      if (h) out.push('<h4>' + h[2] + '</h4>'); else if (s.trim()) out.push('<p>' + s + '</p>');
+    });
+    if (inList) out.push('</ul>');
+    return out.join('');
+  }
+  var kb = function (n) { return n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; };
+
+  async function load() {
+    $('reload').hidden = true; $('apps').innerHTML = '';
+    say('Connecting to Server...');
+    var t0 = Date.now(), live = null;
+    try { var r = await fetch('versions.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; live = await r.json(); }
+    catch (e) { await wait(500); say('Could not connect to the server', 'bad'); $('reload').hidden = false; return; }
+    await wait(Math.max(0, 700 - (Date.now() - t0)));
+    say('Pulling Repositories...');
+    var t1 = Date.now(), gh = {}, ghOk = true;
+    await Promise.all(APPS.map(async function (a) {
+      try {
+        var r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + a.key + '?t=' + Date.now(), { headers: { Accept: 'application/vnd.github+json' } });
+        if (r.status === 404) { gh[a.key] = []; return; }
+        if (!r.ok) throw 0;
+        gh[a.key] = (await r.json()).filter(function (x) { return x.type === 'dir' && pv(x.name); }).map(function (x) { return x.name; });
+      } catch (e) { ghOk = false; }
+    }));
+    await wait(Math.max(0, 900 - (Date.now() - t1)));
+    var total = 0;
+    APPS.forEach(function (a) { total += ((live.apps[a.key] || {}).versions || []).length; });
+    say('Done', 'done', total + ' version' + (total === 1 ? '' : 's') + (ghOk ? '' : ' · GitHub busy, showing published'));
+    $('reload').hidden = false;
+    APPS.forEach(function (a) { render(a, (live.apps[a.key] || { versions: [] }).versions, ghOk ? gh[a.key] : null); });
+  }
+
+  function render(app, liveList, ghList) {
+    var map = {};
+    liveList.forEach(function (v) { map[v.version] = { live: true, info: v }; });
+    (ghList || []).forEach(function (n) { if (!map[n]) map[n] = { live: false, info: { version: n } }; });
+    var versions = Object.keys(map).sort(cmp);
+    var box = document.createElement('div'); box.className = 'app';
+    var latest = versions.length ? versions[versions.length - 1] : null;
+    var latestLive = liveList.length ? liveList[liveList.length - 1].version : null;
+    box.innerHTML = '<h2>' + esc(app.name) + (latestLive ? '<span class="badge">latest ' + esc(latestLive) + '</span>' : '') + '</h2>' +
+      '<div class="meta">' + (versions.length ? versions.length + ' version' + (versions.length === 1 ? '' : 's') + ', oldest to newest' : 'No versions yet') + '</div>';
+    if (!versions.length) { box.insertAdjacentHTML('beforeend', '<div class="empty">Nothing here yet. Add a folder such as <code>' + app.key + '/4.0.0</code> to the repository.</div>'); $('apps').appendChild(box); return; }
+    var tl = document.createElement('div'); tl.className = 'tl';
+    versions.forEach(function (v, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.v = v;
+      b.className = 'pt' + (map[v].live ? '' : ' pending') + (map[v].info.gap ? ' gap' : '') + (i === versions.length - 1 ? ' latest' : '');
+      b.innerHTML = (i === versions.length - 1 ? '<span class="tip">Latest ' + esc(v) + '</span><span class="tail"></span>' : '') + '<span class="dot"></span><span class="l">' + esc(v) + '</span>';
+      b.addEventListener('click', function () { select(v); });
+      tl.appendChild(b);
+    });
+    box.appendChild(tl);
+    var det = document.createElement('div'); det.className = 'detail'; det.hidden = true; box.appendChild(det);
+    $('apps').appendChild(box);
+    var seq = 0;
+    function select(v) {
+      [].forEach.call(tl.children, function (c) { c.classList.toggle('sel', c.dataset.v === v); });
+      var m = map[v], info = m.info, mine = ++seq;
+      det.hidden = false;
+      var prev = versions[versions.indexOf(v) - 1];
+      var rows = '<div class="row"><span>Version <b>' + esc(v) + '</b></span>' +
+        (m.live ? '<span class="pill live">Live &#10003;</span>' : '<span class="pill wait">On GitHub, not published yet</span>') +
+        (info.gap ? '<span class="pill warn">Phones cannot reach it: ' + esc(prev) + ' must be followed by ' + esc(nextOf(prev).join(' or ')) + '</span>' : '') + '</div>';
+      if (m.live) rows += '<div class="row"><span>Files <b>' + info.fileCount + '</b></span><span>Changed <b>' + info.changedCount + '</b></span><span>Size <b>' + kb(info.totalBytes) + '</b></span></div>' +
+        '<div class="row"><span>Built <b>' + esc(new Date(info.built).toLocaleString()) + '</b></span></div>';
+      det.innerHTML = rows + '<div class="md" data-md><p class="dim">Loading README...</p></div><div class="files" data-files></div>';
+      var mdBox = det.querySelector('[data-md]'), filesBox = det.querySelector('[data-files]');
+      fetch(app.key + '/' + v + '/README.md?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (t) { if (/^\s*<!doctype html|^\s*<html/i.test(t)) throw 0; if (mine === seq) mdBox.innerHTML = md(t); })
+        .catch(function () { if (mine === seq) mdBox.innerHTML = '<p class="dim">No README.md in this version.</p>'; });
+      if (m.live) fetch(app.key + '/' + v + '/manifest.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (j) { var ch = j.changed || []; if (mine === seq && ch.length) filesBox.innerHTML = '<span>Changed files (' + ch.length + '):</span>' + ch.slice(0, 60).map(function (f) { return '<code>' + esc(String(f).split('/').pop()) + '</code>'; }).join('') + (ch.length > 60 ? '<span class="dim">+' + (ch.length - 60) + ' more</span>' : ''); })
+        .catch(function () { /* no list */ });
+    }
+    select(latest);
+    tl.scrollLeft = tl.scrollWidth;
+  }
+  $('reload').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
