@@ -1,36 +1,27 @@
 # Velo-Updates
 
-The update server for the Velo apps (served by Cloudflare Pages at https://ksveloupdates.pages.dev).
-The apps never need a new APK for screen/feature changes: they look here every 12 hours (on Wi-Fi), download the next minor version quietly,
-and start using it after the app has not been used for 2 minutes. A new APK is only needed when the Android part changes (major number, e.g. 5.0.0).
+Updates for **Velo Messenger** and **Velo Business** come from the **Releases** of this repository.
+The page https://ksveloupdates.pages.dev (the files `index.html`, `404.html`, `_headers` here) shows them for you; the phone apps read the same releases.
 
-## Layout
+## Publish an update
 
-```
-velomsg/4.0.0/   Velo Messenger  (ks.dev.velomsg.app)
-velobs/4.0.0/    Velo Business   (ks.dev.velobs.app)
-   4.0.1/ 4.0.2/ ... 4.0.9/ -> 4.1.0/ ...      one folder per version, only the files that CHANGED + README.md
-```
+1. Build the new APK in the app's repository: **Actions > Velo ... APK > Run workflow**, and type the new version in **app_version** (for example `4.0.1`).
+   The version must be higher than the one on the phones (`4.0.0` -> `4.0.1` -> `4.0.2` -> `4.1.0` ...).
+2. Here: **Releases > Draft a new release**.
+   * **Tag**: `Business-4.0.1` or `Messenger-4.0.1` (GitHub allows each tag only once, so the version goes in the tag).
+     The word `Business` / `Messenger` in the tag, the title or the APK file name tells the apps which one the release is for.
+   * **Title**: the version, `4.0.1`.
+   * **Description**: the **New Things** (a short list is best). The apps and the page show it.
+   * **Attach** the APK (the `Velo-Business-v4.0.1-release.apk` / `Velo-Messenger-v4.0.1-release.apk` from step 1).
+   * Do not tick "pre-release" (pre-releases and drafts are ignored by the apps - use that to prepare one quietly).
+   * One release can also hold both APKs (`Velo-Messenger-...apk` and `Velo-Business-...apk`) when the tag does not name an app, for example `4.0.1`.
+3. Publish. Within 12 hours (or at once with **Settings > App Updates > Refresh**) the apps see it, download the APK on Wi-Fi and install it after
+   the app was not used for 2 minutes. Android may ask for one tap on **Install** (and, the first time, to allow Velo to install updates).
 
-## Add another app to the page
+The apps check that the APK is for the same app, signed with the same key and newer than the installed one, so a wrong file is never installed.
+If something is wrong, App Updates shows the reason (for example "the APK says it is still version 4.0.0").
 
-Make a top-level folder named in lowercase letters (for example `recsnap/`) with an `app.json` inside: `{"name": "RecSnap"}`.
-Put version folders in it (`recsnap/1.0.0/` holds ALL the app's web files with an `index.html`). The page lists it by itself after the "Update manifests" action runs.
-Note: only apps that have the Velo updater built in (the Velo apps) download these updates; for other apps the page is a version list until they get the updater.
+## Cloudflare Pages (the page)
 
-Each version folder gets `manifest.txt` and `manifest.json` (made automatically by the "Update manifests" action; the apps read these) and
-`versions.json` at the top is the list the update page and the apps' "App Updates" screen show.
-
-## Publish an update (from a computer with Node 18+)
-
-1. Build the app's web files the usual way (`node shared/prepare-web.mjs --app .` in the app repo gives its `www/` folder).
-2. `node tools/make-update.mjs --app velobs --from /path/to/www --minor --notes "What changed"`
-   (`--app velomsg` for Messenger; `--version 4.0.1` to choose the number; without `--minor` it bumps the last digit; the folder only contains changed files).
-3. Commit and push. Cloudflare Pages redeploys and the "Update manifests" action adds the manifests.
-4. Open https://ksveloupdates.pages.dev — it shows "Connecting to Server...", "Pulling Repositories...", "Done" and the versions (oldest to newest). Tap a version to read its README.
-
-The chain the apps follow: 4.0.0 -> 4.0.1 -> ... -> 4.0.9 -> 4.1.0 -> 4.1.1 ... (a version that is skipped breaks the chain: the page shows it in red).
-
-## Cloudflare Pages settings
-
-Framework: none · Build command: empty · Output directory: `/` (the repo root). Do not put `[skip ci]` in commit messages.
+`index.html` is the whole page; it reads this repository's releases with GitHub's public API. Framework: none, build command: empty, output directory: `/`.
+(If you upload the files by hand instead of linking the repository, upload `index.html`, `404.html` and `_headers` again after they change.)

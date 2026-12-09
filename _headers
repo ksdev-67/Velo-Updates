@@ -1,16 +1,5 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
-/versions.json
+/index.html
   Cache-Control: no-cache
-  Access-Control-Allow-Origin: *
-/*/*/manifest.txt
-  Cache-Control: no-cache
-  Access-Control-Allow-Origin: *
-/*/*/manifest.json
-  Cache-Control: no-cache
-  Access-Control-Allow-Origin: *
-/*/*/README.md
-  Content-Type: text/plain; charset=utf-8
-  Cache-Control: no-cache
-  Access-Control-Allow-Origin: *
