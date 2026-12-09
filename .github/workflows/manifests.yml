@@ -1,11 +1,11 @@
 name: Update manifests
 
-# When you push a new version folder (velomsg/4.0.1, velobs/4.0.1 ...) this adds its manifest.txt / manifest.json and refreshes versions.json,
+# When you push a new version folder (velomsg/4.0.1, velobs/4.0.1 or any other app folder that has an app.json) this adds its manifest.txt / manifest.json and refreshes versions.json,
 # so the phone apps and the developer page can see it. (Cloudflare Pages then publishes that commit too.)
 on:
   push:
     branches: [main]
-    paths: ['velomsg/**', 'velobs/**', 'tools/**']
+    paths: ['*/**', '!.github/**']
   workflow_dispatch:
 
 permissions:
@@ -29,5 +29,5 @@ jobs:
         run: |
           git config user.name "velo-updates-bot"
           git config user.email "velo-updates-bot@users.noreply.github.com"
-          git add -A velomsg velobs versions.json
+          git add -A -- . ':!tools' ':!.github'
           if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Update manifests"; git push; fi

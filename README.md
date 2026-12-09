@@ -12,6 +12,12 @@ velobs/4.0.0/    Velo Business   (ks.dev.velobs.app)
    4.0.1/ 4.0.2/ ... 4.0.9/ -> 4.1.0/ ...      one folder per version, only the files that CHANGED + README.md
 ```
 
+## Add another app to the page
+
+Make a top-level folder named in lowercase letters (for example `recsnap/`) with an `app.json` inside: `{"name": "RecSnap"}`.
+Put version folders in it (`recsnap/1.0.0/` holds ALL the app's web files with an `index.html`). The page lists it by itself after the "Update manifests" action runs.
+Note: only apps that have the Velo updater built in (the Velo apps) download these updates; for other apps the page is a version list until they get the updater.
+
 Each version folder gets `manifest.txt` and `manifest.json` (made automatically by the "Update manifests" action; the apps read these) and
 `versions.json` at the top is the list the update page and the apps' "App Updates" screen show.
 

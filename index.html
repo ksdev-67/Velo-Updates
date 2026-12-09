@@ -66,7 +66,7 @@
 (function () {
   'use strict';
   var REPO = 'ksdev-67/Velo-Updates';
-  var APPS = [{ key: 'velomsg', name: 'Velo Messenger' }, { key: 'velobs', name: 'Velo Business' }];
+  var APPS = [];
   var $ = function (id) { return document.getElementById(id); };
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -99,6 +99,7 @@
     var t0 = Date.now(), live = null;
     try { var r = await fetch('versions.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; live = await r.json(); }
     catch (e) { await wait(500); say('Could not connect to the server', 'bad'); $('reload').hidden = false; return; }
+    APPS = Object.keys(live.apps || {}).map(function (k) { return { key: k, name: live.apps[k].name || k }; });
     await wait(Math.max(0, 700 - (Date.now() - t0)));
     say('Pulling Repositories...');
     var t1 = Date.now(), gh = {}, ghOk = true;

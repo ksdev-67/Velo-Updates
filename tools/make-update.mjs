@@ -11,7 +11,7 @@ import { APPS, resolveAll, parseV, cmpV, sha256, SAFE } from './lib.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n) => { const i = process.argv.indexOf('--' + n); return i < 0 ? null : (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true); };
 const app = arg('app'), from = arg('from');
-if (!APPS[app] || !from || from === true) { console.error('usage: node tools/make-update.mjs --app velomsg|velobs --from <web folder> [--version x.y.z] [--minor] [--notes "text"]'); process.exit(2); }
+if (!APPS[app] || !from || from === true) { console.error('usage: node tools/make-update.mjs --app <folder name> --from <web folder> [--version x.y.z] [--minor] [--notes "text"]'); process.exit(2); }
 
 function walk(dir, base = '') {
   const out = [];

@@ -2,8 +2,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
-export const APPS = { velomsg: 'Velo Messenger', velobs: 'Velo Business' };
+// Velo Messenger and Velo Business are built in. Any other app: make a top-level folder with an app.json like {"name":"My App"}
+// and put version folders (4.0.0, 4.0.1 ...) inside it - it then shows up on the update page by itself.
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+function discoverApps() {
+  const apps = { velomsg: 'Velo Messenger', velobs: 'Velo Business' };
+  for (const d of fs.readdirSync(ROOT, { withFileTypes: true })) {
+    if (!d.isDirectory() || d.name.startsWith('.') || d.name === 'tools' || d.name === 'node_modules' || apps[d.name]) continue;
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(d.name)) continue;
+    const meta = path.join(ROOT, d.name, 'app.json');
+    if (!fs.existsSync(meta)) continue;
+    let name = d.name;
+    try { const j = JSON.parse(fs.readFileSync(meta, 'utf8')); if (j && typeof j.name === 'string' && j.name.trim()) name = j.name.trim().slice(0, 60); } catch { /* keep the folder name */ }
+    apps[d.name] = name;
+  }
+  return apps;
+}
+export const APPS = discoverApps();
 export const SKIP_TOP = new Set(['manifest.txt', 'manifest.json', 'README.md', 'removed.txt']);
 export const SAFE = /^[A-Za-z0-9._\-/]+$/;
 
