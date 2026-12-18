@@ -98,10 +98,24 @@
   // The same rules the phone apps use (VeloRelease.java): the tag, title or APK name says Messenger / Business; the TITLE is the version.
   function mentions(text, words) { var t = String(text || '').toLowerCase(); return words.some(function (w) { return t.indexOf(w) >= 0; }); }
   function findVersion(t) { var m = /(?<![0-9.])(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?![0-9])/.exec(String(t || '')); return m ? (+m[1]) + '.' + (+m[2]) + '.' + (+m[3]) : ''; }
+  // "Update at: 2026-12-20 00:00 +05:30" in the description (the same line the phone apps read): hide the release until then
+  var AT_LINE = /^[ \t>*_`#-]*(?:update[ _-]*at|updates?[ _-]*on|schedule[d]?|release[ _-]*at|at)[ \t*_`]*[:=][ \t*_`]*(.+?)[ \t*_`]*$/im;
+  function startsLater(body) {
+    var m = AT_LINE.exec(String(body || '')); if (!m) return false;
+    var x = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?\s*(Z|z|UTC|[+-]\d{2}(?::?\d{2})?)?$/.exec(m[1]); if (!x) return false;
+    var y = +x[1], mo = +x[2] - 1, d = +x[3], h = +(x[4] || 0), mi = +(x[5] || 0), sec = +(x[6] || 0), t;
+    if (x[7]) {
+      var z = x[7], off = 0, zm = /^([+-])(\d{2}):?(\d{2})?$/.exec(z);
+      if (zm) off = (zm[1] === '-' ? -1 : 1) * (+zm[2] * 60 + +(zm[3] || 0));
+      t = Date.UTC(y, mo, d, h, mi, sec) - off * 60000;
+    } else t = new Date(y, mo, d, h, mi, sec).getTime();
+    return t > Date.now();
+  }
   function releasesFor(app, all) {
     var other = APPS.filter(function (a) { return a.key !== app.key; })[0], seen = {}, out = [];
     all.forEach(function (r) {
       if (r.draft || r.prerelease) return;
+      if (startsLater(r.body)) return;      // an upcoming (scheduled) update stays hidden until its start time
       var head = (r.tag_name || '') + ' ' + (r.name || ''), forMe = mentions(head, app.words), forOther = mentions(head, other.words);
       var apks = (r.assets || []).filter(function (a) { return /\.apk$/i.test(a.name || '') && a.browser_download_url && (!a.state || a.state === 'uploaded'); });
       var isDebug = function (a) { return /debug/i.test(a.name); };
